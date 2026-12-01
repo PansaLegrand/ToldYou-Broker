@@ -7,6 +7,7 @@ Instructions for AI coding agents (and a quick brief for humans) working in `Tol
 - `docs/architecture.md`: 9-layer DAG, functional core (`safety` + `planner`), order & GTC stop state machines.
 - `docs/contracts.md`: wire protocol `v0.2` shared with `ToldYou-Brain`.
 - `docs/safety.md`: Mode-Port-Account triple lock, `SAFE-01..12` pre-trade gates, kill switch.
+- `docs/implementation-spec.md`: exact SQLite DDL, `positions_meta` transitions, `ib_async` order constructors, IB error codes, and cross-repo build sequence.
 - `docs/README.md`: which document must move with each kind of code change.
 
 ## Hard rules

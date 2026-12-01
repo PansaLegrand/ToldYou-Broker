@@ -123,6 +123,7 @@ uv run toldyou-broker config show configs/paper-mac.toml
 | [docs/safety.md](docs/safety.md) | Triple lock, 12 pre-trade rules (`SAFE-01..12`), GTC stops, kill switch |
 | [docs/testing.md](docs/testing.md) | 5-tier test pyramid, `FakeIBGateway` chaos matrix, 20-session parity gate |
 | [docs/operations.md](docs/operations.md) | macOS IB Gateway setup, daily NYSE runbook, 2FA & disconnect recovery |
+| [docs/implementation-spec.md](docs/implementation-spec.md) | Developer handover handbook: exact SQLite DDL, `ib_async` fields, error codes, build order |
 | [docs/adr/](docs/adr/) | Architecture Decision Records (`ADR-0001` through `ADR-0007`) |
 
 ---

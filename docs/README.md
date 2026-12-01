@@ -14,6 +14,7 @@ execution profile in `configs/` validates cleanly.
 | [safety.md](safety.md) | Mode-Port-Account triple lock, `SAFE-01..12` pre-trade gates, GTC stop invariant, kill switch |
 | [testing.md](testing.md) | Five-tier verification suite, `FakeIBGateway` fault injection, paper-vs-backtest parity |
 | [operations.md](operations.md) | macOS IB Gateway setup, daily NYSE schedule (`America/New_York`), incident runbooks |
+| [implementation-spec.md](implementation-spec.md) | Concrete handover spec: SQLite DDL, `positions_meta` rules, `ib_async` fields, IB error codes, build sequence |
 | [adr/0001-executor-scope-and-pull-model.md](adr/0001-executor-scope-and-pull-model.md) | Why the broker pulls from the brain and owns zero signal logic |
 | [adr/0002-ib-async-and-ib-gateway.md](adr/0002-ib-async-and-ib-gateway.md) | Why we use `ib_async` + local IB Gateway socket API |
 | [adr/0003-sqlite-wal-plus-jsonl-audit.md](adr/0003-sqlite-wal-plus-jsonl-audit.md) | Why transactional order state uses SQLite WAL + append-only JSONL |

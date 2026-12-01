@@ -17,6 +17,12 @@ flowchart LR
 
 Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
+> [!TIP]
+> **Handing over or starting implementation?** Read
+> [docs/implementation-spec.md](docs/implementation-spec.md) first for the exact cross-repo build
+> order (`ToldYou-Brain` ↔ `ToldYou-Broker`), SQLite `STRICT` DDL, `positions_meta` transitions,
+> `ib_async` order constructors, and IB error-code handlers.
+
 ---
 
 ## Phase 0 — Foundation, Wire Contracts, & Open-Source Scaffold ✅
