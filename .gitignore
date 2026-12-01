@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Runtime state, SQLite WAL files, & audit logs (never commit account or order data)
+/state/
+/audit/
+/runs/
+/parity/
+*.db
+*.db-shm
+*.db-wal
+*.jsonl
+KILL_SWITCH
+
+# Secrets & live account configs containing personal account IDs
+.env
+.env.*
+!.env.example
+configs/live-*.local.toml
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

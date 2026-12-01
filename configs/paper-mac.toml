@@ -1,0 +1,45 @@
+# Reference macOS Paper-Trading Execution Profile for ToldYou-Broker.
+# Override `account_id` locally via TOLDYOU_IB_ACCOUNT_ID in .env (never commit real account IDs).
+
+[broker]
+name = "paper-mac"
+version = "0.1.0"
+mode = "paper"
+description = "Local macOS IB Gateway Paper execution paired with ToldYou-Brain core70-wise."
+
+[ibkr]
+host = "127.0.0.1"
+port = 4002
+client_id = 17
+account_id = "DU0000000"
+connect_timeout_seconds = 10
+read_only = false
+
+[brain]
+base_url = "http://127.0.0.1:8787"
+api_key_env = "TOLDYOU_BRAIN_API_KEY"
+expected_profile = "core70-wise"
+request_timeout_seconds = 30
+trigger_eod_ingest = true
+
+[execution]
+entry_order_style = "opg_collared_limit"
+exit_order_style = "moo"
+max_entry_gap_bps = 150
+stop_tif = "GTC"
+stop_outside_rth = false
+use_oca_for_full_exits = true
+
+[safety]
+min_cash_floor_pct = 0.28
+max_daily_loss_pct = 0.025
+max_risk_per_order_pct = 0.009
+max_position_pct = 0.12
+max_stop_distance_pct = 0.18
+max_session_turnover_pct = 0.85
+
+[schedule]
+timezone = "America/New_York"
+post_close_time = "16:20"
+pre_open_check_time = "09:25"
+stop_audit_time = "09:35"
