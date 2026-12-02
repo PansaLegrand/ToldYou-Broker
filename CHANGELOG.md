@@ -20,3 +20,9 @@ uses [Semantic Versioning](https://semver.org/).
   `StopSyncInstruction`, `PositionRecord`, `AccountSnapshot`, `DecisionResponse`, `HealthResponse`).
 - `toldyou-broker` CLI (Layer 9): `version`, `config validate`, `config show`, `config fingerprint`.
 - Architecture, determinism, documentation-link, unit, and Hypothesis property test suites.
+- Phase 1 `storage` (`Layer 1`): crash-safe SQLite `WAL` `STRICT` state store (`state.db`), atomic
+  `reserve_order` duplicate-intent guard, append-only daily JSONL audit writer (`AuditLogger`), and
+  CLI commands `toldyou-broker status` and `toldyou-broker audit tail`.
+- Phase 2 `brain_client` (`Layer 2`) & `safety` (`Layer 3`): typed `httpx` client with automatic
+  `GET /v1/decisions/{run_id}` timeout recovery, cross-repo `v0.2` golden schema/payload suite, and
+  pure 12-rule `evaluate_safety_gate()` (`SAFE-01..12` + monotonic stop ratchet).

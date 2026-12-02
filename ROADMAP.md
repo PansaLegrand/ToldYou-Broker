@@ -51,39 +51,40 @@ all pass locally with `>= 90%` branch coverage and zero broken documentation lin
 
 ---
 
-## Phase 1 — Crash-Safe SQLite WAL State Store & JSONL Audit Trail ⬜
+## Phase 1 — Crash-Safe SQLite WAL State Store & JSONL Audit Trail ✅
 
 Persist every order lifecycle transition and operator action atomically on local disk
 (`$TOLDYOU_BROKER_DIR`, default `~/.toldyou-broker`). Design: [ADR-0003](docs/adr/0003-sqlite-wal-plus-jsonl-audit.md).
 
-- ⬜ `storage` (`Layer 1`): SQLite `WAL` + `STRICT` schema (`runs`, `orders`, `protective_stops`,
-  `fills`, `positions_meta`, `account_hwm`, `kill_switch`) with schema migrations
-- ⬜ Atomic pre-send reservation `reserve_intent(intent_id)` enforcing `UNIQUE(intent_id)`
-- ⬜ Structured append-only daily JSONL audit log (`audit/YYYY-MM-DD.jsonl`) with monotonic sequence
-  numbers
-- ⬜ CLI inspection commands: `toldyou-broker status`, `toldyou-broker audit tail`
+- ✅ `storage` (`Layer 1`): SQLite `WAL` + `STRICT` schema (`runs`, `orders`, `protective_stops`,
+  `fills`, `positions_meta`, `account_state`, `schema_migrations`)
+- ✅ Atomic pre-send reservation `reserve_order(order)` enforcing `UNIQUE(intent_id)` (`DuplicateIntentError`)
+- ✅ Structured append-only daily JSONL audit log (`audit/YYYY-MM-DD.jsonl`) with monotonic sequence
+  numbers and `fsync`
+- ✅ CLI inspection commands: `toldyou-broker status`, `toldyou-broker audit tail`
 
 **Exit criteria:** simulated process crashes mid-transaction never corrupt `state.db` or allow a
-duplicate `intent_id` reservation; every state mutation emits a matching JSONL audit record.
+duplicate `intent_id` reservation; every state mutation emits a matching JSONL audit record. *(Met.)*
 
 ---
 
-## Phase 2 — `ToldYou-Brain` HTTP Client & Pure 12-Rule Safety Gate ⬜
+## Phase 2 — `ToldYou-Brain` HTTP Client & Pure 12-Rule Safety Gate ✅
 
 Connect to `ToldYou-Brain` Phase 6 HTTP API (`127.0.0.1:8787`) and enforce independent pre-trade
 checks (`SAFE-01..12`). Design: [contracts.md](docs/contracts.md), [safety.md](docs/safety.md).
 
-- ⬜ `brain_client` (`Layer 2`): `httpx` client with Bearer token auth, strict `v0.2` Pydantic
-  validation, deterministic timeouts, and idempotent `GET /v1/decisions/{run_id}` retry on timeout
-- ⬜ Cross-repo golden JSON Schema contract test suite against `ToldYou-Brain` exported schemas
-- ⬜ `safety` (`Layer 3`): pure `evaluate_safety_gate()` implementing `SAFE-01..12` (kill switch,
+- ✅ `brain_client` (`Layer 2`): `httpx` client with Bearer token auth, strict `v0.2` Pydantic
+  validation, deterministic timeouts, and automatic idempotent `GET /v1/decisions/{run_id}` recovery
+- ✅ Cross-repo golden JSON Schema & live `v0.2` payload contract suite against `ToldYou-Brain`
+- ✅ `safety` (`Layer 3`): pure `evaluate_safety_gate()` implementing `SAFE-01..12` (kill switch,
   daily loss cap, profile lock, NYSE freshness/expiry, data-grade check, clean order book, turnover
-  cap, mandatory stop, risk-at-stop cap, position weight cap, `28%` hard cash floor, no-short guard)
-- ⬜ Collared `OPG` limit price calculator (`reference_price * (1 + max_entry_gap_bps)`)
+  cap, mandatory stop, risk-at-stop cap, position weight cap, `28%` hard cash floor, no-short guard,
+  and monotonic stop ratchet)
+- ✅ Collared `OPG` limit price calculator (`reference_price * (1 + max_entry_gap_bps)`)
 
 **Exit criteria:** Hypothesis property tests prove no valid or adversarial `DecisionResponse` can
 bypass the `28%` cash floor, `0.90%` single-order risk cap, Mode-Port-Account triple lock, or
-downward stop-ratchet prohibition.
+downward stop-ratchet prohibition. *(Met.)*
 
 ---
 

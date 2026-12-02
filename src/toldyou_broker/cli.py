@@ -4,11 +4,13 @@ import argparse
 import json
 import sys
 from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
 
 from toldyou_broker import __version__
 from toldyou_broker.config import fingerprint, load_config
-from toldyou_broker.core import ConfigError
+from toldyou_broker.core import BrokerError, ConfigError
+from toldyou_broker.storage import AuditLogger, StateStore, resolve_broker_dir
 
 
 def _cmd_version(_: argparse.Namespace) -> int:
@@ -54,6 +56,45 @@ def _cmd_config_fingerprint(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_status(args: argparse.Namespace) -> int:
+    try:
+        bdir = resolve_broker_dir(args.data_dir)
+        store = StateStore(bdir)
+        acct = store.get_account_state()
+        positions = store.list_positions_meta()
+        active_orders = store.list_orders(active_only=True)
+        active_stops = store.list_protective_stops(active_only=True)
+        payload = {
+            "broker_dir": str(bdir),
+            "kill_switch_file_present": store.has_kill_switch_file(),
+            "account_state": acct.model_dump(mode="json") if acct is not None else None,
+            "tracked_positions_count": len(positions),
+            "active_orders_count": len(active_orders),
+            "active_protective_stops_count": len(active_stops),
+            "positions": [p.model_dump(mode="json") for p in positions],
+            "active_protective_stops": [s.model_dump(mode="json") for s in active_stops],
+        }
+    except BrokerError as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def _cmd_audit_tail(args: argparse.Namespace) -> int:
+    try:
+        bdir = resolve_broker_dir(args.data_dir)
+        day = date.fromisoformat(args.date) if args.date is not None else None
+        events = AuditLogger(bdir).tail(limit=args.limit, day=day)
+    except (BrokerError, ValueError) as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 1
+
+    for ev in events:
+        print(ev.model_dump_json())
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="toldyou-broker",
@@ -78,6 +119,18 @@ def build_parser() -> argparse.ArgumentParser:
     fp = cfg_sub.add_parser("fingerprint", help="print a config's SHA-256 fingerprint")
     fp.add_argument("path", type=Path)
     fp.set_defaults(handler=_cmd_config_fingerprint)
+
+    st_cmd = commands.add_parser("status", help="inspect local SQLite state, positions, and stops")
+    st_cmd.add_argument("--data-dir", type=Path, default=None)
+    st_cmd.set_defaults(handler=_cmd_status)
+
+    aud = commands.add_parser("audit", help="inspect append-only JSONL audit logs")
+    aud_sub = aud.add_subparsers(dest="audit_command", required=True)
+    tail = aud_sub.add_parser("tail", help="print recent JSONL audit records")
+    tail.add_argument("--limit", type=int, default=20, help="max events to return (default: 20)")
+    tail.add_argument("--date", type=str, default=None, help="filter by UTC date YYYY-MM-DD")
+    tail.add_argument("--data-dir", type=Path, default=None)
+    tail.set_defaults(handler=_cmd_audit_tail)
 
     return parser
 
