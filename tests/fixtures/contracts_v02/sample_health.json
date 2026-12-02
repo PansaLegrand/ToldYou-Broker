@@ -1,0 +1,13 @@
+{
+  "data_quality_grade": "prototype",
+  "expected_nyse_session": "2026-11-30",
+  "is_snapshot_fresh": true,
+  "profile_fingerprint": "sha256:ce0bd34ad39959adc1ae591666f02ace78b02eb7f3acaf337a7afdd61d55cb0a",
+  "profile_name": "core70-wise",
+  "profile_version": "0.2.0",
+  "schema_version": "0.2",
+  "service_version": "0.0.1",
+  "snapshot_id": "snap-30d5e1f9bd1b01bf",
+  "snapshot_last_session": "2026-11-30",
+  "status": "ok"
+}

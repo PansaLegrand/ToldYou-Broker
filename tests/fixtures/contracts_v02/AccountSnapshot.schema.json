@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "PositionRecord": {
+      "additionalProperties": false,
+      "description": "Tracked state of one open long position.",
+      "properties": {
+        "current_stop": {
+          "title": "Current Stop",
+          "type": "string"
+        },
+        "entry_price": {
+          "title": "Entry Price",
+          "type": "string"
+        },
+        "entry_session": {
+          "format": "date",
+          "title": "Entry Session",
+          "type": "string"
+        },
+        "highest_close": {
+          "title": "Highest Close",
+          "type": "string"
+        },
+        "initial_stop": {
+          "title": "Initial Stop",
+          "type": "string"
+        },
+        "quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "sector": {
+          "minLength": 1,
+          "title": "Sector",
+          "type": "string"
+        },
+        "sessions_held": {
+          "minimum": 0,
+          "title": "Sessions Held",
+          "type": "integer"
+        },
+        "stage": {
+          "$ref": "#/$defs/PositionStage",
+          "default": "entered"
+        },
+        "symbol": {
+          "title": "Symbol",
+          "type": "string"
+        }
+      },
+      "required": [
+        "symbol",
+        "sector",
+        "quantity",
+        "entry_price",
+        "entry_session",
+        "initial_stop",
+        "current_stop",
+        "sessions_held",
+        "highest_close"
+      ],
+      "title": "PositionRecord",
+      "type": "object"
+    },
+    "PositionStage": {
+      "description": "Per-position lifecycle state for staged exits.",
+      "enum": [
+        "entered",
+        "scaled_out",
+        "runner"
+      ],
+      "title": "PositionStage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Point-in-time account state supplied by the executor (or simulated book).",
+  "properties": {
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "breaker_active": {
+      "default": false,
+      "title": "Breaker Active",
+      "type": "boolean"
+    },
+    "cash": {
+      "title": "Cash",
+      "type": "string"
+    },
+    "equity_high_water_mark": {
+      "title": "Equity High Water Mark",
+      "type": "string"
+    },
+    "open_order_symbols": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Order Symbols",
+      "type": "array"
+    },
+    "positions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PositionRecord"
+      },
+      "title": "Positions",
+      "type": "array"
+    },
+    "rerisk_step": {
+      "default": 0,
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Rerisk Step",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": "0.2",
+      "enum": [
+        "0.1",
+        "0.2"
+      ],
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "as_of",
+    "cash",
+    "equity_high_water_mark"
+  ],
+  "title": "AccountSnapshot",
+  "type": "object"
+}

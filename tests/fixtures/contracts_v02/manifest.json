@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.2",
+  "schemas": {
+    "AccountSnapshot.schema.json": "sha256:1282dd9de28ebb98e09d315580e99d6a67062a58ed0b44ddf11de5c048a1ed08",
+    "DecisionResponse.schema.json": "sha256:e9dab69fcf1034adc54c3356172c8db67b2092d6ddb833a3faa4df3839ecdd5a",
+    "HealthResponse.schema.json": "sha256:daf4a0f046a86ff4526882f736a837fe5ac234dc34232063cf01ef108c71c56b",
+    "OrderIntent.schema.json": "sha256:f79ec1f4a40331a0a5dcbadcce90636a425fb3ab7cd234e298301dbf435f2428",
+    "PositionRecord.schema.json": "sha256:52314bff97c3d9d46edfb83db038196b53398c3dc80f51d9045ffc13f014b078",
+    "StopSyncInstruction.schema.json": "sha256:f5af116c7e9785a7e82b6cf735b61e110dc063a06dcda38111d417679c44de55"
+  }
+}

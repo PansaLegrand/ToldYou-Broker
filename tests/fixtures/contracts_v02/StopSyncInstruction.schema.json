@@ -1,0 +1,70 @@
+{
+  "$defs": {
+    "PositionStage": {
+      "description": "Per-position lifecycle state for staged exits.",
+      "enum": [
+        "entered",
+        "scaled_out",
+        "runner"
+      ],
+      "title": "PositionStage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Post-decision target GTC protective stop state for one surviving long position.",
+  "properties": {
+    "highest_close": {
+      "title": "Highest Close",
+      "type": "string"
+    },
+    "reason": {
+      "default": "ratchet_stop",
+      "enum": [
+        "keep_stop",
+        "ratchet_stop",
+        "breakeven_stop",
+        "new_entry_stop"
+      ],
+      "title": "Reason",
+      "type": "string"
+    },
+    "sector": {
+      "minLength": 1,
+      "title": "Sector",
+      "type": "string"
+    },
+    "sessions_held": {
+      "minimum": 0,
+      "title": "Sessions Held",
+      "type": "integer"
+    },
+    "stage": {
+      "$ref": "#/$defs/PositionStage"
+    },
+    "stop_price": {
+      "title": "Stop Price",
+      "type": "string"
+    },
+    "symbol": {
+      "title": "Symbol",
+      "type": "string"
+    },
+    "target_quantity": {
+      "exclusiveMinimum": 0,
+      "title": "Target Quantity",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "symbol",
+    "sector",
+    "target_quantity",
+    "stop_price",
+    "stage",
+    "sessions_held",
+    "highest_close"
+  ],
+  "title": "StopSyncInstruction",
+  "type": "object"
+}

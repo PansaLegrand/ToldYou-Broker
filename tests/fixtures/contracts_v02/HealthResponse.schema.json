@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "QualityGrade": {
+      "description": "Confidence level of a data provider or snapshot (docs/data.md section 4).",
+      "enum": [
+        "prototype",
+        "research",
+        "validated"
+      ],
+      "title": "QualityGrade",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Payload returned by ``GET /v1/health`` and ``POST /v1/ingest``.",
+  "properties": {
+    "data_quality_grade": {
+      "$ref": "#/$defs/QualityGrade"
+    },
+    "expected_nyse_session": {
+      "format": "date",
+      "title": "Expected Nyse Session",
+      "type": "string"
+    },
+    "is_snapshot_fresh": {
+      "title": "Is Snapshot Fresh",
+      "type": "boolean"
+    },
+    "profile_fingerprint": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Profile Fingerprint",
+      "type": "string"
+    },
+    "profile_name": {
+      "minLength": 1,
+      "title": "Profile Name",
+      "type": "string"
+    },
+    "profile_version": {
+      "minLength": 1,
+      "title": "Profile Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "0.2",
+      "default": "0.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service_version": {
+      "minLength": 1,
+      "title": "Service Version",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "minLength": 1,
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "snapshot_last_session": {
+      "format": "date",
+      "title": "Snapshot Last Session",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "degraded"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "service_version",
+    "profile_name",
+    "profile_version",
+    "profile_fingerprint",
+    "snapshot_id",
+    "data_quality_grade",
+    "snapshot_last_session",
+    "expected_nyse_session",
+    "is_snapshot_fresh"
+  ],
+  "title": "HealthResponse",
+  "type": "object"
+}

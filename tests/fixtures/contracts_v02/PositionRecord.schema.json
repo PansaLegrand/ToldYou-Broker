@@ -1,0 +1,75 @@
+{
+  "$defs": {
+    "PositionStage": {
+      "description": "Per-position lifecycle state for staged exits.",
+      "enum": [
+        "entered",
+        "scaled_out",
+        "runner"
+      ],
+      "title": "PositionStage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Tracked state of one open long position.",
+  "properties": {
+    "current_stop": {
+      "title": "Current Stop",
+      "type": "string"
+    },
+    "entry_price": {
+      "title": "Entry Price",
+      "type": "string"
+    },
+    "entry_session": {
+      "format": "date",
+      "title": "Entry Session",
+      "type": "string"
+    },
+    "highest_close": {
+      "title": "Highest Close",
+      "type": "string"
+    },
+    "initial_stop": {
+      "title": "Initial Stop",
+      "type": "string"
+    },
+    "quantity": {
+      "exclusiveMinimum": 0,
+      "title": "Quantity",
+      "type": "integer"
+    },
+    "sector": {
+      "minLength": 1,
+      "title": "Sector",
+      "type": "string"
+    },
+    "sessions_held": {
+      "minimum": 0,
+      "title": "Sessions Held",
+      "type": "integer"
+    },
+    "stage": {
+      "$ref": "#/$defs/PositionStage",
+      "default": "entered"
+    },
+    "symbol": {
+      "title": "Symbol",
+      "type": "string"
+    }
+  },
+  "required": [
+    "symbol",
+    "sector",
+    "quantity",
+    "entry_price",
+    "entry_session",
+    "initial_stop",
+    "current_stop",
+    "sessions_held",
+    "highest_close"
+  ],
+  "title": "PositionRecord",
+  "type": "object"
+}
